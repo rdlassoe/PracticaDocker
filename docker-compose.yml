@@ -1,0 +1,52 @@
+version: "3.9"
+
+services:
+  mongodb:
+    build:
+      context: ./Mongo
+      dockerfile: Dockerfile
+    container_name: conainer_mongo
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  neo4j:
+    build:
+      context: ./Neo4j
+      dockerfile: Dockerfile
+    container_name: container_neo4j
+    ports:
+      - "7475:7474" #http
+      - "7688:7687" #clientes
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logscle
+
+  redis:
+    build:
+      context: ./Redis
+      dockerfile: Dockerfile
+    container_name: container_redis
+    ports:
+      - "6380:6379"
+
+  cassandra:
+    build:
+      context: ./Cassandra
+      dockerfile: Dockerfile
+    container_name: container_cassandra
+    ports:
+      - "9043:9042"
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+
+
+networks:
+  backend:
+
+volumes:
+  mongo_data:
+  neo4j_data:
+  neo4j_logs:
+  cassandra_data:
